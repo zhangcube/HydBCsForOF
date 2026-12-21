@@ -76,7 +76,7 @@ In all files of inter/0/bak you can use the entries for
 
 After you finished editing the files in "0/bak", copy them to "0" and go on with setting initial conditions and running your simulation.
 
-In order to facilitate the setting of boundary conditions, we provide a simple Bash script. First copy your mesh (i.e. the polyMesh folder) to the folder inter/constant. On the command line, change to the inter folder. There you execute the script 
+In order to facilitate the setting of boundary conditions, we provide a simple Bash script. First cleanup the inter folder as described above and copy your mesh (i.e. the polyMesh folder) to the folder inter/constant. On the command line, change to the inter folder. There you execute the script 
 
 ```
 ./setBoundaries.sh
