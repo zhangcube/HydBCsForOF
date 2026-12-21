@@ -58,7 +58,11 @@ Basic knowledge in OpenFOAM is required to setup examples based on these boundar
 
 before going on.
 
-If you want to use this example as a blueprint for your own cases, it is recommendable to copy the whole "inter" folder as a starting point. In the example, "xmin" is defined as an inlet boundary for a given flowrate while "xmax" and "zmax" are defined as outlet boundaries with a given water level. If your boundaries have different names, you have to adapt all files in the inter/0/bak folder. For each file, all boundary name entries (xmin,xmax, ... , column) must be changed to reflect the names of your own setup. 
+If you want to use this example as a blueprint for your own cases, it is recommendable to copy the whole "inter" folder as a starting point.
+
+As a first step, cleanup the old job: Delete the files, but not the sub-folders, within the "0" folder. Delete the "polyMesh" folder within "constant". Copy the "polyMesh" folder containing your own mesh to the "constant" folder.
+
+In the workflow presented here, the boundary condition files are stored in the folder "0/bak". In the "testcase" example, "xmin" is defined as an inlet boundary for a given flowrate while "xmax" and "zmax" are defined as outlet boundaries with a given water level. If your boundaries have different names, you have to adapt all files in the inter/0/bak folder. For each file, all boundary name entries (xmin,xmax, ... , column) must be changed to reflect the names of your own setup. 
 
 If in your own example a patch named "inlet" should be your inlet and you have no patch "xmin", you can simply change the string "xmin" to "inlet" in all files of inter/0/bak and change the values according to your needs. If your example has a patch "outlet" which you want to act as a fixed water level instead of "xmax", just exchange "xmax" with "outlet" in all files and adapt the values where needed. If your case has multiple walls, you can duplicate the entries for "column" in all files and change the name from "column" to your choice as needed.
   
@@ -69,6 +73,8 @@ In all files of inter/0/bak you can use the entries for
 - "xmin" as an example for a fixed flowrate
 - "xmax" as an example for a fixed water level
 - "column" as an example for a wall
+
+After you finished editing the files in "0/bak", copy them to "0" and go on with setting initial conditions and running your simulation.
 
 In order to facilitate the setting of boundary conditions, we provide a simple Bash script. First copy your mesh (i.e. the polyMesh folder) to the folder inter/constant. On the command line, change to the inter folder. There you execute the script 
 
